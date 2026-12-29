@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Duc Nguyen: stuff I built</title>
+<meta name="description" content="Duc Nguyen, math student. local coding agent, bookkeeping app, media page, data notebooks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%235302a3'/><path d='M8 0a8 8 0 0 1 0 16z' fill='%23fcce25'/></svg>">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(assets/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --paper: #f7f6fb; --ink: #1c1330; --soft: #5b5270; --line: #d8d3e6; --link: #5302a3; --day: #d9551e; --night: #6a00a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #140d22; --ink: #efeaf8; --soft: #b3a9c9; --line: #382c50; --link: #cfa6ff; --day: #fca636; --night: #a65fd6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+a { color: var(--link); text-underline-offset: .18em; }
+a:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.moon { position: relative; margin: 0; }
+.moon img { display: block; width: 100%; height: clamp(22rem, 42vw, 36rem); object-fit: cover; object-position: 10% 50%; }
+.moon div { position: absolute; inset: 0 0 2.8rem; display: flex; flex-direction: column; justify-content: center; }
+h1 { margin: 0; color: #fff; font-size: clamp(3rem, 9vw, 7rem); font-weight: 800; line-height: .92; letter-spacing: -.035em; }
+.moon p { margin: 1.1rem 0 0; max-width: 21rem; color: #fff; font-size: 1.1875rem; line-height: 1.45; }
+.moon figcaption { padding-block: .8rem; color: var(--soft); font-size: .9375rem; }
+
+h2 { margin: 3.5rem 0 0; padding-bottom: .6rem; font-size: 1.625rem; font-weight: 700; letter-spacing: -.015em; }
+.job { display: grid; grid-template-columns: 17rem 1fr; gap: .3rem 2.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.job p { margin: 0 0 .6rem; max-width: 62ch; }
+.job p:last-child { margin-bottom: 0; }
+
+table { width: 100%; max-width: 34rem; margin: .9rem 0; border-collapse: collapse; }
+caption { padding-bottom: .4rem; color: var(--soft); font-size: .9375rem; text-align: left; }
+th, td { padding: .3rem 0; font-weight: 400; text-align: left; white-space: nowrap; }
+th { width: 6rem; }
+td span { display: inline-block; width: calc(var(--y) * .24rem); height: .8rem; margin-right: .6rem; background: var(--night); }
+tr:last-child td span { background: var(--day); }
+
+footer { margin-top: 3.5rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--soft); }
+@media (max-width: 46rem) { .job { grid-template-columns: 1fr; } }
+@media (min-width: 60rem) { .moon img { object-position: 50% 50%; } }
+</style>
+</head>
+<body>
+<header>
+<figure class="moon">
+<img src="assets/moon.webp" width="1082" height="459" fetchpriority="high" alt="Temperature map of the Moon. The left half is night and dark purple, the right half is day and glows orange to yellow.">
+<div class="wrap">
+<h1>Duc<br>Nguyen</h1>
+<p>i study math and build software that runs on my own PC.</p>
+</div>
+<figcaption class="wrap">surface temp of the Moon. purple is night, yellow is noon.</figcaption>
+</figure>
+</header>
+
+<main class="wrap">
+<h2>working on now</h2>
+
+<article class="job">
+<h3>Duc.jr (coding agent)</h3>
+<div>
+<p>reads a project, finds problems, proposes edits. runs only on my PC: Qwen4 35B through llama.cpp on an 8&nbsp;GB graphics card.</p>
+<p>1 step used to take 258 seconds, now it takes 17. llama.cpp was out of date and one 11&nbsp;GB file was on a slow disk. it also builds small web apps, one tested part at a time. only i can merge what it writes.</p>
+<p>not solved yet: most of its edits to real code come back empty.</p>
+</div>
+</article>
+
+<h2>built for myself</h2>
+
+<article class="job">
+<h3>Business Books</h3>
+<div>
+<p>bookkeeping app for a business, double-entry. a local vision model reads the receipts and full bank statements. it never picks the account or date for me (both start as "Not set"). Node, Express, PostgreSQL.</p>
+</div>
+</article>
+
+<article class="job">
+<h3>Aurora (page for my media server)</h3>
+<div>
+<p>movies, shows and music from Jellyfin in 1 page, mostly for my phone. it loads the next song early, so the gap between songs went from about 1.6 seconds to 0.1 in a test.</p>
+</div>
+</article>
+
+<article class="job">
+<h3>stock analysis app</h3>
+<div>
+<p>pulls daily prices into PostgreSQL, then 20+ queries look for trend, volatility and volume patterns. backtesting is next.</p>
+</div>
+</article>
+
+<article class="job">
+<h3>5Pure (trading indicator)</h3>
+<div>
+<p>TradingView indicator for SPY, 1-30 minute and daily charts. want to split it into market hours, after hours and overnight.</p>
+</div>
+</article>
+
+<article class="job">
+<h3>smaller stuff</h3>
+<div>
+<p>VirtualDJ skin with a playlist mixer. physics sandbox with gravity, drag, bounce and spin.</p>
+</div>
+</article>
+
+<h2>notebooks and team work</h2>
+
+<article class="job">
+<h3>Moon temps</h3>
+<div>
+<p>the map up top. NASA Diviner data, plotted in Python for a class. day side averages 303 K, night side 100 K.</p>
+<p><a href="https://github.com/Dnguyen7720/moon-surface-class-work">Moon notebook on GitHub</a></p>
+</div>
+</article>
+
+<article class="job">
+<h3>extra mortgage payments</h3>
+<div>
+<table>
+<caption>years to pay off $950,000 at 7.5%, by extra $ per month</caption>
+<tbody>
+<tr><th scope="row">$0</th><td><span style="--y:50"></span>50.0</td></tr>
+<tr><th scope="row">$100</th><td><span style="--y:43.2"></span>43.2</td></tr>
+<tr><th scope="row">$300</th><td><span style="--y:35.7"></span>35.7</td></tr>
+<tr><th scope="row">$1,000</th><td><span style="--y:24.4"></span>24.4</td></tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Dnguyen7720/Mortgage-graphs-">mortgage notebook on GitHub</a></p>
+</div>
+</article>
+
+<article class="job">
+<h3>image captioner</h3>
+<div>
+<p>built with 2 teammates. 1 model finds the objects in a photo or video, another writes the caption. i did the early notebook that tried both models.</p>
+<p><a href="https://github.com/omal0/ImageCaptioner">image captioner on GitHub</a></p>
+</div>
+</article>
+
+<footer>
+<p>more on <a href="https://github.com/Dnguyen7720">my GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>
